@@ -60,7 +60,7 @@ def query_llm(prompt):
     try:
         url = "http://localhost:11434/api/generate"
         payload = {
-            "model": "phi3:mini",
+            "model": "qwen3.8:27b",
             "prompt": f"You are a helpful assistant. You must respond ONLY in English language. Answer briefly and directly. User question: {prompt}",
             "stream": False,
             "options": {
@@ -70,7 +70,7 @@ def query_llm(prompt):
         }
         
         print("📡 Sending request to Ollama...")
-        response = requests.post(url, json=payload, timeout=30)
+        response = requests.post(url, json=payload, timeout=180)
         
         elapsed = time.time() - start
         
